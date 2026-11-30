@@ -1,4 +1,4 @@
-![Chandru Munisamy above a workbench with a receipt printer, vote frame, proof sheets, ledger, control panel, and brass loupe](assets/profile-cover.jpg)
+![A turquoise glacial river winding through black volcanic sand](assets/glacial-river.jpg)
 
 [**Open the interactive 3D project gallery**](https://chandrumunisamy.github.io/chandrumunisamy/)
 
