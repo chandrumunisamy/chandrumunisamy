@@ -1,8 +1,8 @@
 <a href="https://chandrumunisamy.github.io/chandrumunisamy/">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/selected-work-mobile.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/selected-work.png">
-    <img width="100%" src="assets/selected-work.webp" alt="Chandru Munisamy — Selected Work. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Explore the six projects.">
+    <source media="(max-width: 600px)" srcset="assets/selected-projects-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/selected-projects.png">
+    <img width="100%" src="assets/selected-projects.webp" alt="Chandru Munisamy — Selected Work. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Explore the six projects.">
   </picture>
 </a>
 
