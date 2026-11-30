@@ -10,35 +10,49 @@ export function mountDesk(choose) {
   });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.88;
+  renderer.toneMappingExposure = 1.04;
   const scene = new T.Scene();
   const studio = new T.RoomEnvironment();
   const generator = new T.PMREMGenerator(renderer);
   scene.environment = generator.fromScene(studio, 0.045).texture;
-  scene.environmentIntensity = 0.67;
+  scene.background = new T.Color(0x353733);
+  scene.environmentIntensity = 0.22;
   studio.dispose();
   generator.dispose();
-  scene.add(new T.HemisphereLight(0xffeddb, 0xb0b6a3, 0.95));
-  const sun = new T.DirectionalLight(0xffecd7, 2.15);
-  sun.position.set(-4, 8, -3);
-  sun.castShadow = true;
-  Object.assign(sun.shadow.camera, {
-    left: -8,
-    right: 8,
-    top: 7,
-    bottom: -7,
-    far: 24,
-  });
-  sun.shadow.radius = 3;
-  sun.shadow.intensity = 0.92;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.normalBias = 0.012;
-  sun.shadow.bias = -0.00014;
-  scene.add(sun);
-  const camera = new T.OrthographicCamera(-6, 6, 3, -3, 0.1, 60);
+  // An oblique window shapes the relief; a small cool bounce keeps the shadows readable.
+  scene.add(new T.HemisphereLight(0xcbd9ee, 0x805c43, 0.34));
+  const windowLight = new T.SpotLight(0xffe2c5, 465, 0, 0.92, 0.86, 2);
+  windowLight.position.set(-4.9, 6.3, -3.5);
+  windowLight.target.position.set(-0.5, 0, 0.3);
+  windowLight.castShadow = true;
+  windowLight.shadow.mapSize.set(2048, 2048);
+  windowLight.shadow.camera.near = 1.5;
+  windowLight.shadow.camera.far = 24;
+  windowLight.shadow.radius = 6.5;
+  windowLight.shadow.normalBias = 0.003;
+  windowLight.shadow.bias = -0.00005;
+  scene.add(windowLight, windowLight.target);
+  const bounce = new T.DirectionalLight(0xc6dbef, 0.48);
+  bounce.position.set(3, 3, 5);
+  scene.add(bounce);
+  const camera = new T.PerspectiveCamera(31, 1, 0.08, 80);
   const manager = new T.LoadingManager();
+  // Diffuse daylight fills the desk; a narrower patch passes through the sash.
+  const daylight = new T.SpotLight(0xffddae, 185, 0, 0.55, 0.18, 2);
+  daylight.position.set(-8.4, 5.8, 0.6);
+  daylight.target.position.set(0.4, 0, -1.3);
+  daylight.map = new T.TextureLoader(manager).load("materials/window.png");
+  daylight.castShadow = true;
+  daylight.shadow.mapSize.set(1024, 1024);
+  daylight.shadow.camera.near = 2;
+  daylight.shadow.camera.far = 24;
+  daylight.shadow.radius = 3;
+  daylight.shadow.bias = -0.00006;
+  scene.add(daylight, daylight.target);
   const groups = buildDesk(scene, manager);
   const target = new T.Vector3(),
     destination = new T.Vector3();
@@ -54,14 +68,12 @@ export function mountDesk(choose) {
     frame = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function draw() {
-    camera.left = (-span * aspect) / 2;
-    camera.right = -camera.left;
-    camera.top = span / 2;
-    camera.bottom = -camera.top;
+    camera.aspect = aspect;
+    const distance = span / (2 * Math.tan((camera.fov * Math.PI) / 360));
     camera.position.set(
-      target.x + 16 * Math.cos(pitch) * Math.sin(yaw),
-      target.y + 16 * Math.sin(pitch),
-      target.z + 16 * Math.cos(pitch) * Math.cos(yaw),
+      target.x + distance * Math.cos(pitch) * Math.sin(yaw),
+      target.y + distance * Math.sin(pitch),
+      target.z + distance * Math.cos(pitch) * Math.cos(yaw),
     );
     camera.lookAt(target);
     camera.updateProjectionMatrix();
@@ -69,8 +81,8 @@ export function mountDesk(choose) {
   }
   function fit() {
     return selected < 0
-      ? Math.max(6.39, 11.8 / aspect)
-      : Math.max(2.67, (selected === 2 && inspecting ? 4.35 : 3.05) / aspect);
+      ? Math.max(6.05, 13.35 / aspect)
+      : Math.max(2.83, (selected === 2 && inspecting ? 4.75 : 3.75) / aspect);
   }
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
@@ -82,11 +94,14 @@ export function mountDesk(choose) {
   }
   function focus(id) {
     groups.forEach((g) => g.userData.examine(false));
+    renderer.shadowMap.needsUpdate = true;
     selected = id;
     inspecting = false;
-    yaw = 0.035;
-    pitch = id === 0 ? 0.74 : id < 0 ? 0.87 : 0.93;
-    if (id < 0) destination.set(0, 0, 0.04);
+    const fromYaw = yaw,
+      fromPitch = pitch;
+    const nextYaw = id < 0 ? -0.25 : [-0.37, 0.22, -0.11, -0.2, 0.28, -0.3][id];
+    const nextPitch = id < 0 ? 0.62 : [0.58, 0.86, 0.96, 0.81, 0.68, 0.88][id];
+    if (id < 0) destination.set(0, -0.04, 0.43);
     else
       destination.copy(groups[id].position).add(new T.Vector3(0, 0.16, 0.13));
     goal = fit();
@@ -97,12 +112,18 @@ export function mountDesk(choose) {
     function move(now) {
       const t = reduced.matches ? 1 : Math.min(1, (now - start) / 480);
       const ease = t * t * (3 - 2 * t);
+      yaw =
+        fromYaw +
+        Math.atan2(Math.sin(nextYaw - fromYaw), Math.cos(nextYaw - fromYaw)) *
+          ease;
+      pitch = fromPitch + (nextPitch - fromPitch) * ease;
       target.lerpVectors(origin, destination, ease);
       span = previous + (goal - previous) * ease;
       draw();
       if (t < 1) frame = requestAnimationFrame(move);
     }
-    frame = requestAnimationFrame(move);
+    if (reduced.matches) move(start);
+    else frame = requestAnimationFrame(move);
   }
   let down = null,
     dragged = false;
@@ -152,6 +173,7 @@ export function mountDesk(choose) {
     canvas.classList.remove("ready"),
   );
   manager.onLoad = () => {
+    renderer.shadowMap.needsUpdate = true;
     draw();
     canvas.classList.add("ready");
   };
@@ -163,6 +185,7 @@ export function mountDesk(choose) {
       if (selected >= 0) {
         inspecting = on;
         groups[selected].userData.examine(on);
+        renderer.shadowMap.needsUpdate = true;
         goal = span = fit();
         draw();
       }

@@ -120,7 +120,27 @@ export function buildDesk(scene, manager) {
   const wood = material(loader, "wood_table_001", 0xc4ab96, [1, 1], 0.03);
   const leather = material(loader, "brown_leather", 0x618575, [3, 1.6], 0.02);
   const steel = material(loader, "metal_plate", 0xd8d1bb, [2, 1], 0.42);
-  box(scene, 0, -0.27, 0, 32, 0.48, 24, wood);
+  // The camera can see over the polished front edge into the room.
+  const top = box(scene, 0, -0.215, 0, 13.2, 0.37, 8.05, wood);
+  const pos = top.geometry.attributes.position;
+  const norm = top.geometry.attributes.normal;
+  const uv = top.geometry.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i),
+      y = pos.getY(i),
+      z = pos.getZ(i);
+    if (Math.abs(norm.getY(i)) > 0.6) uv.setXY(i, z / 4.8, x / 7.8);
+    else uv.setXY(i, y / 1.7, (Math.abs(norm.getX(i)) > 0.6 ? z : x) / 7.8);
+  }
+  const joinery = mat(0x493427, 0.68);
+  box(scene, 0, -0.66, 0, 12.55, 0.57, 7.43, joinery);
+  for (const x of [-5.9, 5.9])
+    for (const z of [-3.33, 3.33])
+      box(scene, x, -2.25, z, 0.38, 3.3, 0.38, joinery);
+  box(scene, 0, -3.98, 0, 100, 0.25, 100, mat(0x50524c, 0.95));
+  const plaster = mat(0x8b8475, 0.97);
+  box(scene, 0, 3.0, -6.7, 30, 14, 0.18, plaster);
+  box(scene, 0, -3.6, -6.48, 30, 0.57, 0.18, joinery);
   box(scene, 0, -0.005, 0, 10.9, 0.06, 6.7, leather);
   // A stitched perimeter keeps the reading surface distinct from the table.
   const stitch = mat(0xb8af8e);
@@ -536,13 +556,21 @@ export function buildDesk(scene, manager) {
     incident.visible = on;
     detail.visible = !on;
   };
+  // Seat the lowest surface of each assembly on the leather, including the paper stack.
+  const clearances = [0.026, 0.053, 0.054, 0.063, 0.038, 0.078];
+  groups.forEach((group, i) => {
+    const assembly = new T.Group();
+    assembly.add(...group.children.slice());
+    assembly.position.y = -clearances[i];
+    group.add(assembly);
+  });
   // Each index card sits physically beneath the corresponding exhibit.
   groups.forEach((group, i) => {
-    box(group, 0, 0.07, 1.21, 2.61, 0.04, 0.35, cream);
+    box(group, 0, -0.004, 1.21, 2.61, 0.02, 0.35, cream);
     print(
       group,
       0,
-      0.092,
+      0.007,
       1.21,
       2.61,
       0.35,

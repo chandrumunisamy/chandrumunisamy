@@ -1,8 +1,8 @@
 <a href="https://chandrumunisamy.github.io/chandrumunisamy/">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/index-mobile.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/index-poster.png">
-    <img width="100%" src="assets/index-motion.gif" alt="Chandru Munisamy’s evidence desk. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Open the interactive desk.">
+    <source media="(max-width: 600px)" srcset="assets/desk-daylight-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/desk-daylight.png">
+    <img width="100%" src="assets/desk-daylight.webp" alt="Chandru Munisamy’s evidence desk. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Open the interactive desk.">
   </picture>
 </a>
 
