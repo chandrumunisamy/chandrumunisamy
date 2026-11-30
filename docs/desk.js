@@ -58,13 +58,14 @@ export function mountDesk(choose) {
     destination = new T.Vector3();
   const ray = new T.Raycaster(),
     pointer = new T.Vector2();
-  const overheadPitch = Math.PI / 2 - 0.001;
+  const defaultPitch = 1;
+  const maxPitch = Math.PI / 2 - 0.001;
   let inspecting = false,
     selected = -1,
     span = 0,
     goal = 0,
     yaw = 0,
-    pitch = overheadPitch,
+    pitch = defaultPitch,
     aspect = 1,
     frame = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -82,7 +83,7 @@ export function mountDesk(choose) {
   }
   function fit() {
     return selected < 0
-      ? Math.max(7.5, 12.3 / aspect)
+      ? Math.max(6.85, 12.3 / aspect)
       : Math.max(2.83, (selected === 2 && inspecting ? 4.75 : 3.75) / aspect);
   }
   function resize() {
@@ -115,7 +116,7 @@ export function mountDesk(choose) {
         fromYaw +
         Math.atan2(Math.sin(-fromYaw), Math.cos(fromYaw)) *
           ease;
-      pitch = fromPitch + (overheadPitch - fromPitch) * ease;
+      pitch = fromPitch + (defaultPitch - fromPitch) * ease;
       target.lerpVectors(origin, destination, ease);
       span = previous + (goal - previous) * ease;
       draw();
@@ -154,7 +155,7 @@ export function mountDesk(choose) {
     dragged = true;
     if (selected >= 0) {
       yaw = down[2] - dx * 0.008;
-      pitch = Math.max(0.38, Math.min(overheadPitch, down[3] + dy * 0.006));
+      pitch = Math.max(0.38, Math.min(maxPitch, down[3] + dy * 0.006));
       draw();
     }
   };
