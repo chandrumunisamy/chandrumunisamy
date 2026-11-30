@@ -1,86 +1,77 @@
-import {draw} from './forms.js';
-const projects = [
-  [
-    "Checkout Replay",
-    "checkout-replay",
-    "Incident replay",
-    "Two faults return the same HTTP 504. Replay a proposed repair and see whether checkout recovers within its latency budget.",
-    "#ff9154"
-  ],
-  [
-    "Ladder",
-    "ladder",
-    "Language-model evaluation",
-    "One hundred people label the same sentence pair. Compare the vote split with predictions from a model’s answer, confidence scores, and hidden states.",
-    "#b7a8ff"
-  ],
-  [
-    "Source Margin",
-    "source-margin",
-    "Document verification",
-    "Select a claim and read the PDF passage behind the verdict. Look up holdout claim C046 to see a correct percentage assigned to the wrong group.",
-    "#7adeef"
-  ],
-  [
-    "CoreLab",
-    "corelab",
-    "Research operations",
-    "Book an instrument, refund its charge, and follow the money back to the research grant. The sandbox exposes the balances and requests for each step.",
-    "#c7e880"
-  ],
-  [
-    "BioSentinel",
-    "biosentinel-exist-2026",
-    "Published NLP research",
-    "Six readers interpret the intent of a meme. Compare divided and unanimous panels in the companion to our bilingual EXIST 2026 study.",
-    "#ffa3cd"
-  ],
-  [
-    "Verdict",
-    "verdict-rag",
-    "Retrieval and verification",
-    "Ask about an incident in a fictional company archive. Change a number in the answer and watch a rule checker and an inference model test the evidence.",
-    "#ffdc7d"
-  ]
-];
-const node = id => document.getElementById(id);
-const model=node('model'), motion=node('motion'), nav=node('projects');
-const preference=matchMedia('(prefers-reduced-motion: reduce)');
-let selected=0, angle=0, tilt=0, moving=!preference.matches, dragging=false, frame=0, last=0;
-function paint(){draw(model,selected,angle,tilt)}
-function tick(now){
-  frame=0;
-  if(!moving || dragging || document.hidden)return;
-  if(last)angle+=Math.min(now-last,80)*.00024;
-  last=now;paint();frame=requestAnimationFrame(tick);
+import { projects, inspections } from "./projects.js";
+const node = (id) => document.getElementById(id);
+let desk,
+  selected = -1,
+  examined = false;
+function show(id) {
+  const p = projects[id];
+  selected = id;
+  examined = false;
+  node("category").textContent = p ? p.category : "Project index";
+  node("name").textContent = p ? p.object : "Field notes";
+  node("lead").textContent = p
+    ? p.case
+    : "Select an object on the desk or a project from the index.";
+  node("note").textContent = p ? p.detail : "";
+  node("poster").alt = p
+    ? p.object + " for " + p.name
+    : "A wood desk with six project objects, arranged in two rows.";
+  node("poster").src = p ? "stills/" + p.slug + ".webp" : "overview.webp";
+  node("drag").hidden = !p;
+  node("wide").hidden = !p;
+  node("actions").hidden = !p;
+  if (p) {
+    node("inspect").textContent = inspections[id][0];
+    node("inspect").setAttribute("aria-pressed", "false");
+    node("repo").href = "https://github.com/chandrumunisamy/" + p.slug;
+    node("demo").href =
+      "https://chandrumunisamy.github.io/" +
+      p.slug +
+      "/" +
+      (id === 4 ? "#panel" : "");
+    node("demo").textContent = p.action + " ↗";
+  }
+  [...node("index").children].forEach((button, i) =>
+    button.setAttribute("aria-pressed", String(i === id)),
+  );
+  desk?.focus(id);
 }
-function sync(){
-  cancelAnimationFrame(frame);last=0;
-  motion.textContent=moving?'Pause rotation':'Play rotation';
-  if(moving && !dragging && !document.hidden)frame=requestAnimationFrame(tick);
+function choose(id) {
+  if (selected === id) return;
+  location.hash = id < 0 ? "desk" : projects[id].slug;
 }
-function select(id){
-  selected=id;angle=0;tilt=0;
-  const [title,slug,field,description,color]=projects[id];
-  node('title').textContent=title;node('field').textContent=field.toUpperCase();node('description').textContent=description;
-  node('source').href='https://github.com/chandrumunisamy/'+slug;node('demo').href='https://chandrumunisamy.github.io/'+slug+'/';
-  document.documentElement.style.setProperty('--accent',color);
-  for(const [i,button] of [...nav.children].entries())button.setAttribute('aria-pressed',String(i===id));
-  paint();
-}
-projects.forEach(([title,slug],i)=>{
-  const button=document.createElement('button'),canvas=document.createElement('canvas');
-  button.type='button';button.className='tile';canvas.width=220;canvas.height=144;canvas.setAttribute('aria-hidden','true');
-  draw(canvas,i,.1);button.append(canvas,document.createTextNode(title));button.onclick=()=>{history.replaceState(null,'','#'+slug);select(i)};
-  nav.append(button);
+projects.forEach((p, i) => {
+  const button = document.createElement("button");
+  button.textContent = p.name;
+  button.onclick = () => choose(i);
+  node("index").append(button);
 });
-let prevX=0,prevY=0;
-model.onpointerdown=e=>{model.setPointerCapture(e.pointerId);dragging=true;prevX=e.clientX;prevY=e.clientY;sync()};
-model.onpointermove=e=>{if(!dragging)return;angle+=(e.clientX-prevX)*.014;tilt=Math.max(-1.2,Math.min(1.2,tilt+(e.clientY-prevY)*.009));prevX=e.clientX;prevY=e.clientY;paint()};
-model.onlostpointercapture=()=>{dragging=false;sync()};
-model.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();angle+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.14;tilt=Math.max(-1.2,Math.min(1.2,tilt+(e.key==='ArrowUp'?-.14:e.key==='ArrowDown'?.14:0)));paint()};
-motion.onclick=()=>{moving=!moving;sync()};
-preference.addEventListener('change',()=>{moving=!preference.matches;sync()});
-document.addEventListener('visibilitychange',sync);
-function fromHash(){select(Math.max(0,projects.findIndex(p=>p[1]===location.hash.slice(1))))}
-window.addEventListener('hashchange',fromHash);fromHash();sync();
+function readHash() {
+  show(projects.findIndex((p) => p.slug === location.hash.slice(1)));
+}
+window.addEventListener("hashchange", readHash);
+node("wide").onclick = () => choose(-1);
+node("inspect").onclick = () => {
+  if (selected < 0) return;
+  examined = !examined;
+  node("inspect").textContent = examined
+    ? "Restore the object"
+    : inspections[selected][0];
+  node("inspect").setAttribute("aria-pressed", String(examined));
+  node("note").textContent = examined
+    ? inspections[selected][1]
+    : projects[selected].detail;
+  node("poster").src =
+    "stills/" + projects[selected].slug + (examined ? "-detail" : "") + ".webp";
+  desk?.examine(examined);
+};
+readHash();
+import("./desk.js")
+  .then(({ mountDesk }) => {
+    desk = mountDesk(choose);
+    desk.focus(selected);
+    desk.examine(examined);
+  })
+  .catch(() => {
+    node("poster").classList.add("fallback");
+  });

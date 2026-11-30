@@ -2,13 +2,13 @@
   <picture>
     <source media="(max-width: 600px)" srcset="assets/index-mobile.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/index-poster.png">
-    <img width="100%" src="assets/index-motion.gif" alt="Chandru Munisamy. Six project sculptures. Open the interactive 3D index.">
+    <img width="100%" src="assets/index-motion.gif" alt="Chandru Munisamy’s evidence desk. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Open the interactive desk.">
   </picture>
 </a>
 
 I’m **Chandru Munisamy**, a B.Tech student at IIITDM Kurnool (AI & Data Science, class of 2027). I build backend systems and study how language models handle evidence and disagreement.
 
-[Explore the 3D project index](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
+[Open the evidence desk](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
 
 | Project | Try this | |
 | --- | --- | --- |

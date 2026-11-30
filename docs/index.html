@@ -1,7 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101419"><title>Chandru Munisamy · Selected work</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a href="https://github.com/chandrumunisamy">CHANDRU MUNISAMY</a><a href="mailto:chandru.m27.ai@gmail.com">Email ↗</a></header>
-<main><section class="intro"><p>BACKEND ENGINEERING &nbsp;/&nbsp; APPLIED NLP</p><h1>Index of work<span>.</span></h1><p class="sub">Six projects you can run in a browser. Select one to explore.</p></section>
-<nav aria-label="Project selection" id="projects"></nav>
-<section class="detail" aria-live="polite"><div class="stage"><canvas id="model" width="540" height="350" tabindex="0" aria-label="Project sculpture. Drag or use the arrow keys to rotate."></canvas><button id="motion" type="button">Pause rotation</button></div><article><small id="field"></small><h2 id="title"></h2><p id="description"></p><div class="links"><a id="demo">Open demo ↗</a><a id="source">Source code ↗</a></div></article></section>
-<noscript>Explore the <a href="https://github.com/chandrumunisamy">project index on GitHub</a>.</noscript></main><footer>IIITDM Kurnool · AI &amp; Data Science · Class of 2027</footer><script type="module" src="gallery.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>The evidence desk · Chandru Munisamy</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="https://github.com/chandrumunisamy">Chandru Munisamy</a
+      ><span>Backend systems &amp; applied NLP</span
+      ><a href="mailto:chandru.m27.ai@gmail.com">Contact</a>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>The evidence <i>desk.</i></h1>
+        <p>
+          Six projects, each told through an object.<br />Select one to inspect
+          the case behind it.
+        </p>
+      </div>
+      <div class="workbench">
+        <div id="scene">
+          <img
+            id="poster"
+            src="overview.webp"
+            alt="A wood worktable with a receipt printer, vote frame, marked report, grant ledger, annotation panel, and magnifying glass."
+          /><canvas
+            id="view"
+            aria-label="Illustrated three-dimensional project desk. Use the project buttons below to inspect each object."
+          ></canvas
+          ><span id="drag" hidden>Drag to turn</span
+          ><button id="wide" hidden>View whole desk</button>
+        </div>
+        <nav id="index" aria-label="Choose a project"></nav>
+      </div>
+      <section id="case" aria-live="polite">
+        <div>
+          <small id="category"></small>
+          <h2 id="name">Field notes</h2>
+        </div>
+        <div>
+          <p id="lead">
+            Select an object on the desk or a project from the index.
+          </p>
+          <p id="note"></p>
+          <div id="actions" hidden>
+            <button id="inspect" aria-pressed="false"></button><a id="demo"></a
+            ><a id="repo">Source code</a>
+          </div>
+        </div>
+      </section>
+      <noscript
+        >Browse all six projects on
+        <a href="https://github.com/chandrumunisamy">Chandru’s GitHub profile</a
+        >.</noscript
+      >
+    </main>
+    <footer>
+      <span>Chandru Munisamy · IIITDM Kurnool · Class of 2027</span>
+      <details>
+        <summary>Materials &amp; credits</summary>
+        Original models and printed illustrations. Photographic surfaces from
+        Poly Haven, released under
+        <a href="https://polyhaven.com/license">CC0</a>:
+        <a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a>,
+        <a href="https://polyhaven.com/a/brown_leather">Brown Leather</a>, and
+        <a href="https://polyhaven.com/a/metal_plate">Metal Plate</a>. Rendered
+        with Three.js.
+      </details>
+    </footer>
+    <script type="module" src="gallery.js"></script>
+  </body>
+</html>
