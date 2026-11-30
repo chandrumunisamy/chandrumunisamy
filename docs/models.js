@@ -245,7 +245,7 @@ export function buildDesk(scene, manager) {
     receipt.visible = !on;
     checked.visible = on;
   };
-  // Ten rows of ten beads, counted from the documented Ladder sample.
+  // Ten rows of ten beads, counted from the documented Vote Parallax sample.
   g = groups[1];
   box(g, 0, 0.11, 0, 2.52, 0.13, 1.82, wood);
   box(g, 0, 0.19, 0, 2.29, 0.05, 1.6, ink);

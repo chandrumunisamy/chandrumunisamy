@@ -10,7 +10,7 @@ export const projects = [
       "Compare the faulty run with the proposed repair. The workload checks latency and healthy requests before accepting the change.",
   },
   {
-    name: "Ladder",
+    name: "Vote Parallax",
     slug: "ladder",
     object: "Vote frame",
     category: "Language-model evaluation",
