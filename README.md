@@ -1,17 +1,19 @@
-## Welcome
+[![Chandru Munisamy. One hundred tiles show the votes on a Ladder example: 14 entailment, 80 neutral, 6 contradiction.](assets/hundred-votes.png)](https://chandrumunisamy.github.io/ladder/)
 
-I’m Chandru Munisamy, an undergraduate student pursuing a B.Tech in Artificial Intelligence & Data Science at IIITDM Kurnool (Class of 2027). My work centres on **backend and distributed data systems** and applying natural language processing to real‑world problems.
+I’m **Chandru Munisamy**, a B.Tech student in Artificial Intelligence & Data Science at IIITDM Kurnool, class of 2027. I work on backend systems and applied NLP. A question that turns up in both is *what evidence would make me change my answer?*
 
-### Focus areas
+## One hundred people read the same two sentences
 
-- **Backend APIs & data platforms** – building and securing RESTful services with Python, FastAPI and PostgreSQL, and exploring distributed data tools such as Redis, Redpanda and Apache Iceberg.
-- **Recommendation and discovery systems** – designing preference models and hybrid recommenders for multimedia content. ARC1 is a privately maintained discovery project for movies, anime, and music. Its public repository contains high‑level documentation only; executable implementation details are maintained separately.
-- **Large‑scale data ingestion** – developed a dual‑path ingestion pipeline on Kubernetes/K3s that sustained **1 448 requests/s** across **87 594** overload‑test requests with **0% failures** using Redis admission control, token‑bucket rate limiting, Redpanda buffering and back‑pressure handling.
-- **Applied NLP** – contributed to **BioSentinel**, a team submission for EXIST 2026 Task 2.2 (Source Intention in Memes). We trained an XLM‑RoBERTa classifier and achieved official test scores of **0.3229 ICM‑Soft‑Norm** and **0.4236 macro‑F1**, a 13.9 % improvement over the baseline.
+On the example above, 80 readers called the relationship neutral. The other 20 split two ways. My final-year project, **Ladder**, asks how much of that split you can recover from a frozen language model. In the explorer, pick a point and switch from the model’s answer to its confidence scores to its hidden state. The human votes stay put. The prediction moves. [Explore Ladder](https://chandrumunisamy.github.io/ladder/) · [Read the experiment](https://github.com/chandrumunisamy/ladder)
 
-### Get in touch
+I also worked on **BioSentinel** with Karthikeya Raguveer and Alapan Kuila. We trained on how six annotators interpreted the intent of English and Spanish memes. In the companion, switch between a divided panel and a unanimous one. Both can pick the same winner and still give the model different training targets. [Try the vote panel](https://chandrumunisamy.github.io/biosentinel-exist-2026/#panel) · [Read our paper](https://arxiv.org/abs/2607.24137)
 
-- 📧 [Email](mailto:chandru.m27.ai@gmail.com)
-- 💼 [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
+## Three things you can try in a browser
 
-I’m open to internship opportunities in backend engineering, data engineering and applied machine learning. Feel free to connect and discuss collaboration.
+| Open | What to look for |
+| --- | --- |
+| [Checkout Replay](https://chandrumunisamy.github.io/checkout-replay/) | Two faults produce the same HTTP 504. Replay a proposed fix and check whether the checkout meets its latency budget. |
+| [Source Margin](https://chandrumunisamy.github.io/source-margin/) | Inspect holdout claim C046. The cited passage contains the right percentage, but it belongs to a different group. |
+| [CoreLab](https://chandrumunisamy.github.io/corelab/) | Run a refund on a research-instrument booking. Follow the charge back to its grant and compare the balances before and after. |
+
+I’m open to internships in backend engineering, data engineering, and applied ML. [Email me](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
