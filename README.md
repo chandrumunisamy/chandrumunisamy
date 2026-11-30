@@ -1,19 +1,22 @@
-[![Chandru Munisamy. One hundred tiles show the votes on a Ladder example: 14 entailment, 80 neutral, 6 contradiction.](assets/hundred-votes.png)](https://chandrumunisamy.github.io/ladder/)
+<a href="https://chandrumunisamy.github.io/chandrumunisamy/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/index-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/index-poster.png">
+    <img width="100%" src="assets/index-motion.gif" alt="Chandru Munisamy. Six project sculptures. Open the interactive 3D index.">
+  </picture>
+</a>
 
-I’m **Chandru Munisamy**, a B.Tech student in Artificial Intelligence & Data Science at IIITDM Kurnool, class of 2027. I work on backend systems and applied NLP. A question that turns up in both is *what evidence would make me change my answer?*
+I’m **Chandru Munisamy**, a B.Tech student at IIITDM Kurnool (AI & Data Science, class of 2027). I build backend systems and study how language models handle evidence and disagreement.
 
-## One hundred people read the same two sentences
+[Explore the 3D project index](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
 
-On the example above, 80 readers called the relationship neutral. The other 20 split two ways. My final-year project, **Ladder**, asks how much of that split you can recover from a frozen language model. In the explorer, pick a point and switch from the model’s answer to its confidence scores to its hidden state. The human votes stay put. The prediction moves. [Explore Ladder](https://chandrumunisamy.github.io/ladder/) · [Read the experiment](https://github.com/chandrumunisamy/ladder)
+| Project | Try this | |
+| --- | --- | --- |
+| **[Checkout Replay](https://github.com/chandrumunisamy/checkout-replay)** | Two different faults return a 504. Replay a fix and check whether checkout meets the latency budget. | [Run a replay ↗](https://chandrumunisamy.github.io/checkout-replay/) |
+| **[Ladder](https://github.com/chandrumunisamy/ladder)** | Pick a sentence pair. Compare 100 readers’ votes with predictions from three different readings of a frozen model. | [Explore the votes ↗](https://chandrumunisamy.github.io/ladder/) |
+| **[Source Margin](https://github.com/chandrumunisamy/source-margin)** | Inspect holdout claim C046. The cited passage contains the right percentage, assigned to the wrong group. | [Read the evidence ↗](https://chandrumunisamy.github.io/source-margin/) |
+| **[CoreLab](https://github.com/chandrumunisamy/corelab)** | Refund a research-instrument booking and trace the money back to the grant that paid for it. | [Trace a refund ↗](https://chandrumunisamy.github.io/corelab/) |
+| **[BioSentinel](https://github.com/chandrumunisamy/biosentinel-exist-2026)** | Compare two panels that pick the same winning label for a meme. See how their disagreement changes the training target. | [Try the panel ↗](https://chandrumunisamy.github.io/biosentinel-exist-2026/#panel) |
+| **[Verdict](https://github.com/chandrumunisamy/verdict-rag)** | Change a number in a claim. Check how a rule and an inference model judge it against the same passage. | [Challenge a claim ↗](https://chandrumunisamy.github.io/verdict-rag/) |
 
-I also worked on **BioSentinel** with Karthikeya Raguveer and Alapan Kuila. We trained on how six annotators interpreted the intent of English and Spanish memes. In the companion, switch between a divided panel and a unanimous one. Both can pick the same winner and still give the model different training targets. [Try the vote panel](https://chandrumunisamy.github.io/biosentinel-exist-2026/#panel) · [Read our paper](https://arxiv.org/abs/2607.24137)
-
-## Three things you can try in a browser
-
-| Open | What to look for |
-| --- | --- |
-| [Checkout Replay](https://chandrumunisamy.github.io/checkout-replay/) | Two faults produce the same HTTP 504. Replay a proposed fix and check whether the checkout meets its latency budget. |
-| [Source Margin](https://chandrumunisamy.github.io/source-margin/) | Inspect holdout claim C046. The cited passage contains the right percentage, but it belongs to a different group. |
-| [CoreLab](https://chandrumunisamy.github.io/corelab/) | Run a refund on a research-instrument booking. Follow the charge back to its grant and compare the balances before and after. |
-
-I’m open to internships in backend engineering, data engineering, and applied ML. [Email me](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
+**Paper** · With Karthikeya Raguveer and Alapan Kuila, I studied soft labels for bilingual meme classification at EXIST 2026. [Read BioSentinel on arXiv](https://arxiv.org/abs/2607.24137).
