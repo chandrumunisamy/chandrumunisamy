@@ -7,8 +7,8 @@ function show(id) {
   const p = projects[id];
   selected = id;
   examined = false;
-  node("category").textContent = p ? p.category : "Project index";
-  node("name").textContent = p ? p.object : "Field notes";
+  node("category").textContent = p ? p.category : "";
+  node("name").textContent = p ? p.name : "Projects";
   node("lead").textContent = p
     ? p.case
     : "Select an object on the desk or a project from the index.";

@@ -1,14 +1,14 @@
 <a href="https://chandrumunisamy.github.io/chandrumunisamy/">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/desk-daylight-mobile.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/desk-daylight.png">
-    <img width="100%" src="assets/desk-daylight.webp" alt="Chandru Munisamy’s evidence desk. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Open the interactive desk.">
+    <source media="(max-width: 600px)" srcset="assets/selected-work-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/selected-work.png">
+    <img width="100%" src="assets/selected-work.webp" alt="Chandru Munisamy — Selected Work. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Explore the six projects.">
   </picture>
 </a>
 
 I’m **Chandru Munisamy**, a B.Tech student at IIITDM Kurnool (AI & Data Science, class of 2027). I build backend systems and study how language models handle evidence and disagreement.
 
-[Open the evidence desk](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
+[Explore selected work](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
 
 | Project | Try this | |
 | --- | --- | --- |

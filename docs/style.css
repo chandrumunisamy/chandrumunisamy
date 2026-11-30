@@ -1,11 +1,12 @@
+@font-face { font-family: "Zalando Expanded"; src: url("fonts/zalando-expanded-black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
 * {
   box-sizing: border-box;
 }
 :root {
-  --paper: #f5f1e8;
-  --ink: #252822;
-  --line: #cbc7b8;
-  --rust: #973a21;
+  --paper: #121315;
+  --ink: #f4f5f2;
+  --line: #444649;
+  --rust: #d6fc58;
 }
 body {
   background: var(--paper);
@@ -53,12 +54,13 @@ header a:last-child {
 }
 .heading h1,
 h2 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.062em;
+  font-family: "Zalando Expanded", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 .heading h1 {
-  font-size: clamp(45px, 6.5vw, 95px);
+  font-size: clamp(30px, 6vw, 92px);
   line-height: 0.98;
   margin: 0;
 }
@@ -68,7 +70,7 @@ small {
 }
 .heading p {
   margin: 0 0 2px;
-  color: #54574e;
+  color: #bdc0c1;
   line-height: 1.4;
 }
 #scene {
@@ -104,8 +106,8 @@ button {
   z-index: 1;
   left: 16px;
   top: 15px;
-  color: #272821;
-  border: 1px solid #544b40;
+  color: var(--ink);
+  border: 1px solid #888b8c;
   background: var(--paper);
   padding: 7px 12px;
   border-radius: 2px;
@@ -130,7 +132,7 @@ nav button:last-child {
 nav button:hover,
 nav button[aria-pressed="true"] {
   color: var(--paper);
-  background: #30392f;
+  background: #d6fc58;
 }
 #case {
   display: grid;
@@ -154,7 +156,7 @@ p {
   font-size: 19px;
 }
 #note {
-  color: #53564c;
+  color: #bdc0c1;
 }
 #actions {
   margin-top: 16px;
@@ -170,7 +172,7 @@ footer {
   border-top: 1px solid var(--line);
   border-bottom: 0;
   align-items: flex-start;
-  color: #5c5d54;
+  color: #bdc0c1;
 }
 details {
   max-width: 40ch;
@@ -181,7 +183,7 @@ summary {
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #ab4929;
+  outline: 3px solid #d6fc58;
   outline-offset: 2px;
 }
 @media (max-width: 700px) {
@@ -256,8 +258,8 @@ summary:focus-visible {
   margin: 0;
 }
 #inspect {
-  background: #2f3f34;
-  color: #faf1dc;
+  background: #d6fc58;
+  color: #121315;
   border: 0;
   border-radius: 2px;
   padding: 8px 12px;
