@@ -1,4 +1,4 @@
-![Chandru Munisamy · AI Engineering / LLM Evaluation. A turquoise glacial river cuts across black volcanic sand.](assets/glacial-banner.jpg)
+![Chandru Munisamy · AI Engineering & Applied ML. A slate-blue glacial river cuts across black volcanic sand.](assets/river-profile-banner.jpg)
 
 [**Open the interactive 3D project gallery**](https://chandrumunisamy.github.io/chandrumunisamy/)
 
