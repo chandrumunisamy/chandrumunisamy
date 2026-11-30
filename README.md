@@ -1,14 +1,10 @@
-<a href="https://chandrumunisamy.github.io/chandrumunisamy/">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/selected-projects-mobile.png">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/selected-projects.png">
-    <img width="100%" src="assets/selected-projects.webp" alt="Chandru Munisamy — Selected Work. A receipt printer, a 100-vote frame, a marked report, a grant ledger, an annotation panel, and a brass loupe. Explore the six projects.">
-  </picture>
-</a>
+![Chandru Munisamy above a workbench with a receipt printer, vote frame, proof sheets, ledger, control panel, and brass loupe](assets/profile-cover.jpg)
+
+[**Open the interactive 3D project gallery**](https://chandrumunisamy.github.io/chandrumunisamy/)
 
 I’m **Chandru Munisamy**, a B.Tech student at IIITDM Kurnool (AI & Data Science, class of 2027). I build backend systems and study how language models handle evidence and disagreement.
 
-[Explore selected work](https://chandrumunisamy.github.io/chandrumunisamy/) · [Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
+[Email me about internships](mailto:chandru.m27.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/chandru-munisamy-a68540275/)
 
 | Project | Try this | |
 | --- | --- | --- |
