@@ -66,8 +66,9 @@ node("inspect").onclick = () => {
   desk?.examine(examined);
 };
 readHash();
-import("./desk.js")
-  .then(({ mountDesk }) => {
+import("./desk.js?v=3")
+  .then(async ({ mountDesk }) => {
+    await document.fonts.load('650 16px "Zalando Expanded"').catch(() => {});
     desk = mountDesk(choose);
     desk.focus(selected);
     desk.examine(examined);

@@ -62,17 +62,19 @@ function print(g, x, y, z, w, d, paint, W = 768, H = 768) {
   o.rotation.x = -Math.PI / 2;
   return o;
 }
-function label(c, text, x, y, size, face = "monospace", color = "#26352e") {
+function label(c, text, x, y, size, color = "#26352e") {
   c.fillStyle = color;
-  c.font = "bold " + size + "px " + face;
-  c.fillText(text, x, y);
+  c.font = '650 ' + size + 'px "Zalando Expanded", sans-serif';
+  const margin = c.canvas.width * 0.05;
+  const width = c.textAlign === "center" ? 2 * Math.min(x, c.canvas.width - x) - 2 * margin : c.canvas.width - x - margin;
+  c.fillText(text, x, y, width);
 }
 function sheet(c, w, h, title, sub, color = "#eadfc5") {
   c.fillStyle = color;
   c.fillRect(0, 0, w, h);
   c.fillStyle = "#a9a089";
   c.fillRect(34, 104, w - 68, 3);
-  label(c, title, 36, 69, 46, "Georgia");
+  label(c, title, 36, 69, 46);
   label(c, sub, 36, 144, 22);
 }
 function lines(c, x, y, w, n) {
@@ -184,7 +186,7 @@ export function buildDesk(scene, manager) {
   const printer = g;
   const receipt = print(g, 0, 0, 0, 1.13, 1.43, (c, w, h) => {
     sheet(c, w, h, "Checkout Replay", "INCIDENT RECEIPT");
-    label(c, "504", 55, 345, 165, "serif", "#8c3727");
+    label(c, "504", 55, 345, 165, "#8c3727");
     label(c, "GATEWAY TIMEOUT", 55, 417, 45);
     lines(c, 58, 476, 590, 4);
     stripe(c, 58, 608, 630, 68);
@@ -222,15 +224,15 @@ export function buildDesk(scene, manager) {
       c.fillStyle = "#612f23";
       c.fillRect(0, 0, w, h);
       c.textAlign = "center";
-      label(c, "THERMAL / 01", w / 2, 70, 60, "monospace", "#fff0d4");
+      label(c, "THERMAL / 01", w / 2, 70, 60, "#fff0d4");
     },
     500,
     100,
   );
   const checked = print(printer, 0, 0, 0, 1.13, 1.43, (c, w, h) => {
     sheet(c, w, h, "Checkout Replay", "SLOW CATALOG  /  TIMEOUT TRIAL");
-    label(c, "0 errors", 40, 310, 128, "Georgia");
-    label(c, "24 / 24 LATE", 40, 416, 77, "monospace", "#993d22");
+    label(c, "0 errors", 40, 310, 128);
+    label(c, "24 / 24 LATE", 40, 416, 77, "#993d22");
     label(c, "80 ms limit", 40, 501, 56);
     stripe(c, 45, 575, 650, 63);
     label(c, "CHANGE REJECTED", 40, 712, 60);
@@ -290,9 +292,9 @@ export function buildDesk(scene, manager) {
     1.93,
     (c, w, h) => {
       sheet(c, w, h, "Claim C046", "HOLDOUT  /  SYSTEM OUTPUT");
-      label(c, "Asian households", 38, 270, 70, "Georgia");
-      label(c, "5.5%", 38, 422, 120, "Georgia", "#a2462f");
-      label(c, "False approval", 38, 555, 72, "Georgia");
+      label(c, "Asian households", 38, 270, 70);
+      label(c, "5.5%", 38, 422, 120, "#a2462f");
+      label(c, "False approval", 38, 555, 72);
       lines(c, 40, 620, 665, 4);
     },
     -0.17,
@@ -306,12 +308,12 @@ export function buildDesk(scene, manager) {
     1.99,
     (c, w, h) => {
       sheet(c, w, h, "Source Margin", "PROOF COPY     /     C046");
-      label(c, "Income by household", 38, 223, 44, "Georgia");
+      label(c, "Income by household", 38, 223, 44);
       lines(c, 40, 266, 655, 4);
       c.fillStyle = "#efb94e";
       c.fillRect(32, 368, 666, 102);
-      label(c, "5.5%", 48, 448, 77, "Georgia");
-      label(c, "Hispanic households", 38, 533, 39, "Georgia");
+      label(c, "5.5%", 48, 448, 77);
+      label(c, "Hispanic households", 38, 533, 39);
       lines(c, 40, 583, 663, 5);
     },
     0.095,
@@ -352,7 +354,6 @@ export function buildDesk(scene, manager) {
         35,
         230,
         49,
-        "Georgia",
       );
       for (let r = 0; r < 8; r++) {
         c.fillStyle = "#a79f84";
@@ -367,7 +368,6 @@ export function buildDesk(scene, manager) {
         34,
         632,
         42,
-        "monospace",
         "#854332",
       );
     });
@@ -378,9 +378,9 @@ export function buildDesk(scene, manager) {
       box(book, x, 0.218, z, 0.13, 0.017, 0.1, brass);
   const entry = print(book, 0.586, 0.305, -0.02, 1.13, 1.69, (c, w, h) => {
     sheet(c, w, h, "Refund posted", "RECONCILED BOOKING");
-    label(c, "REFUND", 38, 295, 96, "Georgia", "#944326");
-    label(c, "Credit to the", 38, 417, 65, "Georgia");
-    label(c, "final grant", 38, 493, 65, "Georgia");
+    label(c, "REFUND", 38, 295, 96, "#944326");
+    label(c, "Credit to the", 38, 417, 65);
+    label(c, "final grant", 38, 493, 65);
     label(c, "Reservation", 38, 617, 52);
     label(c, "cancelled", 38, 680, 52);
   });
@@ -425,7 +425,7 @@ export function buildDesk(scene, manager) {
         ];
         c.fillRect(0, 0, w, h);
         c.textAlign = "center";
-        label(c, key, w / 2, 163, i < 4 ? 120 : 74, "monospace", "#fff0cf");
+        label(c, key, w / 2, 163, i < 4 ? 120 : 74, "#fff0cf");
       },
       660,
       240,
@@ -442,7 +442,7 @@ export function buildDesk(scene, manager) {
           c.fillStyle = "#427e70";
           c.fillRect(0, 0, w, h);
           c.textAlign = "center";
-          label(c, "DIRECT", w / 2, 163, 120, "monospace", "#fff0cf");
+          label(c, "DIRECT", w / 2, 163, 120, "#fff0cf");
         },
         660,
         240,
@@ -468,7 +468,7 @@ export function buildDesk(scene, manager) {
     (c, w, h) => {
       sheet(c, w, h, "Service record", "INCIDENT ARCHIVE");
       label(c, "INC-2041", 40, 275, 78);
-      label(c, "Atlas outage", 40, 367, 68, "Georgia");
+      label(c, "Atlas outage", 40, 367, 68);
       label(c, "eu-west", 40, 451, 55);
       label(c, "47 minutes", 40, 546, 55);
       lines(c, 40, 624, 655, 4);
@@ -484,11 +484,11 @@ export function buildDesk(scene, manager) {
     1.78,
     (c, w, h) => {
       sheet(c, w, h, "Team register", "SOURCE EXCERPT");
-      label(c, "Team Kestrel", 42, 254, 66, "Georgia");
+      label(c, "Team Kestrel", 42, 254, 66);
       label(c, "Lead", 43, 345, 44);
-      label(c, "Priya Raman", 43, 426, 62, "Georgia");
+      label(c, "Priya Raman", 43, 426, 62);
       label(c, "Owns", 42, 535, 44);
-      label(c, "Atlas", 43, 624, 62, "Georgia");
+      label(c, "Atlas", 43, 624, 62);
     },
     0.16,
   );
@@ -511,9 +511,9 @@ export function buildDesk(scene, manager) {
     c.fillStyle = "#e5e8d3";
     c.fillRect(0, 0, w, h);
     c.textAlign = "center";
-    label(c, "TEAM KESTREL", w / 2, 272, 72, "monospace", "#416058");
-    label(c, "Priya Raman", w / 2, 419, 100, "Georgia");
-    label(c, "TEAM LEAD", w / 2, 531, 55, "monospace", "#416058");
+    label(c, "TEAM KESTREL", w / 2, 272, 72, "#416058");
+    label(c, "Priya Raman", w / 2, 419, 100);
+    label(c, "TEAM LEAD", w / 2, 531, 55, "#416058");
   });
   detail.material.transparent = true;
   detail.material.alphaTest = 0.4;
@@ -543,8 +543,8 @@ export function buildDesk(scene, manager) {
     c.fillStyle = "#eee1c6";
     c.fillRect(0, 0, w, h);
     c.textAlign = "center";
-    label(c, "INC-2041", w / 2, 268, 95, "monospace");
-    label(c, "Atlas", w / 2, 457, 160, "Georgia");
+    label(c, "INC-2041", w / 2, 268, 95);
+    label(c, "Atlas", w / 2, 457, 160);
     label(c, "EU-WEST", w / 2, 550, 63);
   });
   incident.material.transparent = true;
@@ -580,7 +580,7 @@ export function buildDesk(scene, manager) {
         c.fillStyle = "#9c482c";
         c.fillRect(0, 0, 15, h);
         c.textAlign = "center";
-        label(c, projects[i].name, w / 2, 73, 60, "Georgia");
+        label(c, projects[i].name, w / 2, 73, 60);
       },
       768,
       100,

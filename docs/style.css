@@ -1,4 +1,4 @@
-@font-face { font-family: "Zalando Expanded"; src: url("fonts/zalando-expanded-black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Zalando Expanded"; src: url("fonts/zalando-expanded.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
 * {
   box-sizing: border-box;
 }
@@ -14,9 +14,7 @@ body {
   margin: 0 auto;
   max-width: 1650px;
   padding: 0 clamp(16px, 4vw, 68px);
-  font:
-    16px/1.5 system-ui,
-    sans-serif;
+  font: 400 16px/1.5 "Zalando Expanded", system-ui, sans-serif;
 }
 a {
   color: inherit;
@@ -37,10 +35,7 @@ header a {
 header span,
 small,
 footer {
-  font:
-    13px/1.5 ui-monospace,
-    Consolas,
-    monospace;
+  font-size: 12px;
 }
 header a:last-child {
   text-decoration: underline;
@@ -237,7 +232,7 @@ summary:focus-visible {
   background: #242b25dc;
   color: #f9f3e2;
   padding: 4px 9px;
-  font: 12px/1.5 monospace;
+  font-size: 12px;
   pointer-events: none;
 }
 #poster {
@@ -290,7 +285,7 @@ summary:focus-visible {
   }
 
   .heading h1 {
-    font-size: clamp(30px, min(5vw, 8dvh), 76px);
+    font-size: clamp(28px, min(4.8vw, 8dvh), 76px);
   }
 
   .workbench {

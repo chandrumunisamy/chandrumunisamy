@@ -1,5 +1,5 @@
 import * as T from "./three.js";
-import { buildDesk } from "./models.js";
+import { buildDesk } from "./models.js?v=3";
 
 export function mountDesk(choose) {
   const canvas = document.getElementById("view");
@@ -58,12 +58,13 @@ export function mountDesk(choose) {
     destination = new T.Vector3();
   const ray = new T.Raycaster(),
     pointer = new T.Vector2();
+  const overheadPitch = Math.PI / 2 - 0.001;
   let inspecting = false,
     selected = -1,
     span = 0,
     goal = 0,
-    yaw = 0.035,
-    pitch = 0.9,
+    yaw = 0,
+    pitch = overheadPitch,
     aspect = 1,
     frame = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -81,7 +82,7 @@ export function mountDesk(choose) {
   }
   function fit() {
     return selected < 0
-      ? Math.max(6.05, 13.35 / aspect)
+      ? Math.max(7.5, 12.3 / aspect)
       : Math.max(2.83, (selected === 2 && inspecting ? 4.75 : 3.75) / aspect);
   }
   function resize() {
@@ -99,9 +100,7 @@ export function mountDesk(choose) {
     inspecting = false;
     const fromYaw = yaw,
       fromPitch = pitch;
-    const nextYaw = id < 0 ? -0.25 : [-0.37, 0.22, -0.11, -0.2, 0.28, -0.3][id];
-    const nextPitch = id < 0 ? 0.62 : [0.58, 0.86, 0.96, 0.81, 0.68, 0.88][id];
-    if (id < 0) destination.set(0, -0.04, 0.43);
+    if (id < 0) destination.set(0, 0, 0);
     else
       destination.copy(groups[id].position).add(new T.Vector3(0, 0.16, 0.13));
     goal = fit();
@@ -114,9 +113,9 @@ export function mountDesk(choose) {
       const ease = t * t * (3 - 2 * t);
       yaw =
         fromYaw +
-        Math.atan2(Math.sin(nextYaw - fromYaw), Math.cos(nextYaw - fromYaw)) *
+        Math.atan2(Math.sin(-fromYaw), Math.cos(fromYaw)) *
           ease;
-      pitch = fromPitch + (nextPitch - fromPitch) * ease;
+      pitch = fromPitch + (overheadPitch - fromPitch) * ease;
       target.lerpVectors(origin, destination, ease);
       span = previous + (goal - previous) * ease;
       draw();
@@ -155,7 +154,7 @@ export function mountDesk(choose) {
     dragged = true;
     if (selected >= 0) {
       yaw = down[2] - dx * 0.008;
-      pitch = Math.max(0.38, Math.min(1.48, down[3] + dy * 0.006));
+      pitch = Math.max(0.38, Math.min(overheadPitch, down[3] + dy * 0.006));
       draw();
     }
   };
