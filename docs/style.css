@@ -264,3 +264,89 @@ summary:focus-visible {
   border-radius: 2px;
   padding: 8px 12px;
 }
+
+/* Laptop layout: let the scene take the space left by the controls and project copy. */
+@media (min-width: 701px) and (min-height: 480px) {
+  body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+  }
+
+  header,
+  footer {
+    padding-block: clamp(7px, 1.4dvh, 14px);
+  }
+
+  main {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-auto-rows: auto;
+    min-height: 0;
+  }
+
+  .heading {
+    padding-block: clamp(9px, 2dvh, 18px);
+  }
+
+  .heading h1 {
+    font-size: clamp(30px, min(5vw, 8dvh), 76px);
+  }
+
+  .workbench {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  #scene {
+    aspect-ratio: auto;
+  }
+
+  nav button {
+    min-height: 40px;
+    padding-block: 6px;
+  }
+
+  #case {
+    grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
+    gap: 16px;
+    align-items: start;
+    padding-block: clamp(8px, 1.7dvh, 16px);
+  }
+
+  h2 {
+    font-size: clamp(20px, min(2.8vw, 4.5dvh), 42px);
+  }
+
+  #lead,
+  #note {
+    font-size: clamp(14px, 2.2dvh, 17px);
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  #actions {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  #actions:not([hidden]) {
+    gap: 6px 14px;
+  }
+
+  footer details {
+    position: relative;
+  }
+
+  .credit-copy {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: min(44ch, 80vw);
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+}
