@@ -1,4 +1,4 @@
-![A turquoise glacial river winding through black volcanic sand](assets/glacial-river.jpg)
+![Chandru Munisamy · AI Engineering / LLM Evaluation. A turquoise glacial river cuts across black volcanic sand.](assets/glacial-banner.jpg)
 
 [**Open the interactive 3D project gallery**](https://chandrumunisamy.github.io/chandrumunisamy/)
 
