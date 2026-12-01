@@ -47,7 +47,8 @@ projects.forEach((p, i) => {
   node("index").append(button);
 });
 function readHash() {
-  show(projects.findIndex((p) => p.slug === location.hash.slice(1)));
+  const slug = location.hash.slice(1);
+  show(projects.findIndex((p) => p.slug === slug || p.legacySlug === slug));
 }
 window.addEventListener("hashchange", readHash);
 node("wide").onclick = () => choose(-1);

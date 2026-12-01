@@ -11,7 +11,8 @@ export const projects = [
   },
   {
     name: "Vote Parallax",
-    slug: "ladder",
+    slug: "vote-parallax",
+    legacySlug: "ladder",
     object: "Vote frame",
     category: "Language-model evaluation",
     case: "Each bead is a reader. On ChaosNLI item 12601n, 14 chose entailment, 80 neutral, and 6 contradiction.",
